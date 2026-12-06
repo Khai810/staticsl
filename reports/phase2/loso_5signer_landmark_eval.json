@@ -1,0 +1,103 @@
+{
+  "task": "2.1b_leave_one_signer_out_5fold",
+  "device_used": "cpu",
+  "total_unseen_webcam_samples_pooled": 1837,
+  "folds": [
+    {
+      "unseen_signer": "Bao",
+      "n_unseen_samples": 531,
+      "train_samples": 27819,
+      "val_samples": 3092,
+      "mlp": {
+        "accuracy_pct": 71.75,
+        "macro_f1_pct": 70.24,
+        "correct": 381
+      },
+      "st_hybrid": {
+        "accuracy_pct": 71.75,
+        "macro_f1_pct": 69.51,
+        "correct": 381
+      }
+    },
+    {
+      "unseen_signer": "Dat",
+      "n_unseen_samples": 493,
+      "train_samples": 27854,
+      "val_samples": 3095,
+      "mlp": {
+        "accuracy_pct": 68.36,
+        "macro_f1_pct": 62.68,
+        "correct": 337
+      },
+      "st_hybrid": {
+        "accuracy_pct": 65.92,
+        "macro_f1_pct": 58.97,
+        "correct": 325
+      }
+    },
+    {
+      "unseen_signer": "Khai",
+      "n_unseen_samples": 315,
+      "train_samples": 28014,
+      "val_samples": 3113,
+      "mlp": {
+        "accuracy_pct": 59.68,
+        "macro_f1_pct": 56.41,
+        "correct": 188
+      },
+      "st_hybrid": {
+        "accuracy_pct": 61.59,
+        "macro_f1_pct": 58.16,
+        "correct": 194
+      }
+    },
+    {
+      "unseen_signer": "Tien",
+      "n_unseen_samples": 280,
+      "train_samples": 28045,
+      "val_samples": 3117,
+      "mlp": {
+        "accuracy_pct": 75.36,
+        "macro_f1_pct": 74.48,
+        "correct": 211
+      },
+      "st_hybrid": {
+        "accuracy_pct": 71.43,
+        "macro_f1_pct": 70.08,
+        "correct": 200
+      }
+    },
+    {
+      "unseen_signer": "Viet",
+      "n_unseen_samples": 218,
+      "train_samples": 28101,
+      "val_samples": 3123,
+      "mlp": {
+        "accuracy_pct": 61.01,
+        "macro_f1_pct": 52.26,
+        "correct": 133
+      },
+      "st_hybrid": {
+        "accuracy_pct": 59.17,
+        "macro_f1_pct": 51.42,
+        "correct": 129
+      }
+    }
+  ],
+  "aggregate_across_5_signers": {
+    "mlp": {
+      "mean_accuracy_pct": 67.23,
+      "std_accuracy_pct": 6.77,
+      "mean_macro_f1_pct": 63.21,
+      "std_macro_f1_pct": 9.26,
+      "pooled_micro_accuracy_pct": 68.05
+    },
+    "st_hybrid": {
+      "mean_accuracy_pct": 65.97,
+      "std_accuracy_pct": 5.67,
+      "mean_macro_f1_pct": 61.63,
+      "std_macro_f1_pct": 8.01,
+      "pooled_micro_accuracy_pct": 66.9
+    }
+  }
+}

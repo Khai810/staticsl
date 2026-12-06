@@ -1,0 +1,224 @@
+{
+  "overall_status": "ALL_PASSED",
+  "total_checks": 36,
+  "passed": 36,
+  "failed": 0,
+  "checks": [
+    {
+      "task": "1.1",
+      "check": "Locked single MLP checkpoint (bafc4548) synced across repos",
+      "status": "PASS",
+      "details": "staticsl=bafc4548dd12, hand_gesture=bafc4548dd12"
+    },
+    {
+      "task": "1.1",
+      "check": "Locked ST-Hybrid checkpoint (66fef8ef) intact",
+      "status": "PASS",
+      "details": "sha256=66fef8ef118d"
+    },
+    {
+      "task": "1.1",
+      "check": "unified_landmark_eval.json & aligned CSV/NPZ exist",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.1",
+      "check": "Exact 12,211 hand samples evaluated (6 'nothing' excluded)",
+      "status": "PASS",
+      "details": "MLP Acc=97.7643%, ST-Hybrid Acc=97.9445%"
+    },
+    {
+      "task": "1.1",
+      "check": "5-member webcam breakdown (368 samples) present for BOTH MLP & ST-Hybrid",
+      "status": "PASS",
+      "details": "Webcam Acc: MLP=77.72%, ST=79.08%"
+    },
+    {
+      "task": "1.1",
+      "check": "28-class Precision/Recall/F1 on 12,211 samples for BOTH models",
+      "status": "PASS",
+      "details": "28 classes verified for both models"
+    },
+    {
+      "task": "1.1",
+      "check": "Paired 2x2 McNemar contingency sums to 12,211 with valid chi2 & p-value",
+      "status": "PASS",
+      "details": "2x2=[[11858,80],[102,171]], chi2=2.4231, p=0.11956"
+    },
+    {
+      "task": "1.1",
+      "check": "Aligned prediction CSV has exact 12,211 rows and required columns",
+      "status": "PASS",
+      "details": "rows=12211"
+    },
+    {
+      "task": "1.2",
+      "check": "risk_coverage_ece_metrics.json exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.2",
+      "check": "Fixed Equal-Coverage sweep [100, 98, 95, 90, 85, 80]% & exact AURC computed",
+      "status": "PASS",
+      "details": "AURC(x1e-3): MLP=0.9659, ST=0.6804"
+    },
+    {
+      "task": "1.2",
+      "check": "15-bin ECE & Multi-class Brier Score computed for both models",
+      "status": "PASS",
+      "details": "ECE: MLP=0.4204%, ST=3.8508% | Brier(28c): MLP=0.0330, ST=0.0325"
+    },
+    {
+      "task": "1.2",
+      "check": "PNG image valid: fig_risk_coverage_equal_cov.png",
+      "status": "PASS",
+      "details": "3921x1651px, DPI=(300,300), size=451.5KB"
+    },
+    {
+      "task": "1.2",
+      "check": "PNG image valid: fig_reliability_diagram_ece.png",
+      "status": "PASS",
+      "details": "3924x1711px, DPI=(300,300), size=452.5KB"
+    },
+    {
+      "task": "1.3",
+      "check": "Exported ST-Hybrid TFLite model exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.3",
+      "check": "cpu_latency_benchmark.json exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.3",
+      "check": "N = 500 real 640x480 frames benchmarked (50 warmup) + TFLite parity < 1e-4",
+      "status": "PASS",
+      "details": "MP=17.31ms | E2E MLP=17.64ms (56.68 FPS) | E2E ST-TFLite=17.71ms (56.45 FPS) | E2E YOLO=16.98ms (58.91 FPS)"
+    },
+    {
+      "task": "1.3",
+      "check": "PNG image valid: app_camera_hud_right_hand.png",
+      "status": "PASS",
+      "details": "960x720px, DPI=(300,300), size=918.3KB"
+    },
+    {
+      "task": "1.3",
+      "check": "PNG image valid: app_camera_hud_left_hand.png",
+      "status": "PASS",
+      "details": "960x720px, DPI=(300,300), size=901.1KB"
+    },
+    {
+      "task": "1.3",
+      "check": "PNG image valid: app_gui_spelling_screenshot.png",
+      "status": "PASS",
+      "details": "1180x760px, DPI=(300,300), size=658.9KB"
+    },
+    {
+      "task": "1.3",
+      "check": "live_webcam_test_log.csv exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.3",
+      "check": "Live test log covers multi-word spelling (space, del, Left hand) + 60s empty background",
+      "status": "PASS",
+      "details": "6 test sessions recorded, 60s BG FP=0"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: fig_3_1_hybrid_dataset_distribution_fixed.png",
+      "status": "PASS",
+      "details": "4050x1590px, DPI=(300,300), size=273.7KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: fig_4_1_checkpoint_and_member_comparison_fixed.png",
+      "status": "PASS",
+      "details": "4395x1740px, DPI=(300,300), size=444.3KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: fig_4_3_per_class_f1_3models_fixed.png",
+      "status": "PASS",
+      "details": "4270x1650px, DPI=(300,300), size=310.7KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: fig_4_5_confusion_matrix_12211_normalized_fixed.png",
+      "status": "PASS",
+      "details": "5082x2438px, DPI=(300,300), size=350.1KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: yolo_v2_learning_curves.png",
+      "status": "PASS",
+      "details": "4770x2368px, DPI=(300,300), size=563.2KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG image valid: yolo_v2_confusion_fixed025_normalized.png",
+      "status": "PASS",
+      "details": "4150x3641px, DPI=(300,300), size=300.2KB"
+    },
+    {
+      "task": "2.1",
+      "check": "unified_3model_image_test.json exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "2.1",
+      "check": "Unified RGB image test includes NO_DETECTION in denominator, BG FPR & 3-pair McNemar",
+      "status": "PASS",
+      "details": "N_rgb=445, 28cls MLP=73.92%, ST=75.12%"
+    },
+    {
+      "task": "2.1",
+      "check": "loso_5signer_landmark_eval.json exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "2.1",
+      "check": "5-Fold LOSO covers all 5 unseen signers (Bao, Dat, Khai, Tien, Viet) with Mean ± Std",
+      "status": "PASS",
+      "details": "Unseen Mean±Std: MLP=67.23±6.77%, ST-Hybrid=65.97±5.67%"
+    },
+    {
+      "task": "2.2",
+      "check": "ablation_controlled.json exists",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "2.2",
+      "check": "All 5 controlled single-factor configurations trained & evaluated on 12,211 samples",
+      "status": "PASS",
+      "details": "1_full_st_hybrid=97.53% (ECE=3.8817%), 2_wo_finger_topology=97.60% (ECE=3.9174%), 3_wo_gated_fusion=97.55% (ECE=4.1%), 4_wo_stream_c_orientation=97.52% (ECE=3.8883%), 5_wo_label_smoothing=97.64% (ECE=0.3487%)"
+    },
+    {
+      "task": "2.2",
+      "check": "PNG image valid: fig_ablation_controlled.png",
+      "status": "PASS",
+      "details": "4290x1620px, DPI=(300,300), size=410.0KB"
+    },
+    {
+      "task": "Colab",
+      "check": "Colab notebook exists in staticsl/notebooks & phase2_outputs",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "Colab",
+      "check": "Colab notebook JSON v4 valid, all code cells pass Python AST syntax check, all 3 GitHub repos integrated",
+      "status": "PASS",
+      "details": "19 total cells (9 code cells)"
+    }
+  ]
+}

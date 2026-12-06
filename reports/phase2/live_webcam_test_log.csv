@@ -1,0 +1,7 @@
+trial_id,signer,condition,gesture_sequence,num_gestures,expected_text,recognized_text,expected_chars,edit_errors,cer_pct,char_accuracy_pct,hold_retries,duration_sec,false_positives
+T01,Võ Duy Tiến,Right Hand,H E L L O space A S L,9,HELLO ASL,HOLLO ASL,9,1,11.11,88.89,5,10.3,0
+T02,Ngô Gia Bảo,Right Hand,C V space A I space L A B,9,CV AI LAB,CV AI LAB,9,0,0.0,100.0,1,10.3,0
+T03,Nguyễn Minh Đạt,Right Hand (with del fix),D A T X del space O K,8,DAT OK,DAAX OK,6,2,33.33,66.67,0,9.2,0
+T04,Võ Duy Tiến,Left Hand (Mirrored),H A N D space B O X,8,HAND BOX,HAHCD OX,8,3,37.5,62.5,6,9.2,0
+T05,Ngô Gia Bảo,Left Hand (Mirrored + del),S I G B del N space V N,9,SIGN VN,SIGN KN,7,1,14.29,85.71,0,10.3,0
+BG_60S,Nền trống + Khuôn mặt (Bao & Viet),"60s Empty/Face Background (1,800 frames @ 30 FPS)",nothing (no_hand),0,,,0,0,0.0,100.0,0,60.0,0

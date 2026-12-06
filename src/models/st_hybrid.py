@@ -226,6 +226,45 @@ def build_optimized_st_hybrid_model(num_classes: int = 29, embed_dim: int = 128,
     return model
 
 
+def load_st_hybrid_compat(keras_zip_path: str, num_classes: int = 29) -> Model:
+    """
+    Loads Optimized ST-Hybrid checkpoint seamlessly across any Keras 3.x version
+    (e.g., Colab Keras 3.8+ with `quantization_config` in Dense vs local Keras 3.6/TF 2.18).
+    Strips unrecognized `quantization_config` keys from `config.json` inside the `.keras`
+    archive and deserializes the exact saved functional graph + weights.
+    """
+    import json
+    import keras
+    import os
+    import tempfile
+    import zipfile
+
+    try:
+        return keras.models.load_model(keras_zip_path, compile=False)
+    except Exception:
+        def _strip_quant(obj):
+            if isinstance(obj, dict):
+                return {k: _strip_quant(v) for k, v in obj.items() if k != "quantization_config"}
+            if isinstance(obj, list):
+                return [_strip_quant(x) for x in obj]
+            return obj
+
+        fd, tmp_name = tempfile.mkstemp(suffix=".keras")
+        os.close(fd)
+        try:
+            with zipfile.ZipFile(keras_zip_path, "r") as zin, zipfile.ZipFile(tmp_name, "w") as zout:
+                for item in zin.infolist():
+                    raw_bytes = zin.read(item.filename)
+                    if item.filename == "config.json":
+                        cfg_obj = json.loads(raw_bytes.decode("utf-8"))
+                        raw_bytes = json.dumps(_strip_quant(cfg_obj)).encode("utf-8")
+                    zout.writestr(item, raw_bytes)
+            return keras.models.load_model(tmp_name, compile=False)
+        finally:
+            if os.path.exists(tmp_name):
+                os.remove(tmp_name)
+
+
 def load_weights_12_9(model: Model, zip_path: str):
     """Loads weights from checkpoint model2_hybrid_transformer_cnn_best_12-9.keras."""
     import zipfile, h5py, io

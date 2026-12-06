@@ -1,0 +1,331 @@
+{
+  "task": "2.1a_unified_3model_rgb_image_evaluation",
+  "yolo_checkpoint_used": "/Users/mac/.gemini/antigravity/scratch/staticsl_phase2/staticsl/checkpoints/model_yolo11n_best.pt",
+  "yolo_checkpoint_sha256": "623e3934ebc3cdc87e922c6dec0b4fcf92136408686a252ac970f57948020517",
+  "total_rgb_images_evaluated": 445,
+  "full_28_hand_classes_plus_bg": {
+    "supported_classes_count": 28,
+    "mlp_bafc4548": {
+      "n_positive_images": 418,
+      "positive_correct": 309,
+      "positive_errors_total": 109,
+      "no_detection_count": 26,
+      "no_detection_rate_pct": 6.22,
+      "coverage_pct": 93.78,
+      "positive_accuracy_pct": 73.92,
+      "positive_wilson95_pct": [
+        69.51,
+        77.9
+      ],
+      "accepted_accuracy_pct": 78.83,
+      "macro_f1_supported_pct": 75.41,
+      "weighted_f1_supported_pct": 75.34,
+      "n_background_images": 27,
+      "background_false_positives": 6,
+      "background_fpr_pct": 22.22,
+      "background_correct_rejection_rate_pct": 77.78
+    },
+    "st_hybrid_66fef8ef": {
+      "n_positive_images": 418,
+      "positive_correct": 314,
+      "positive_errors_total": 104,
+      "no_detection_count": 26,
+      "no_detection_rate_pct": 6.22,
+      "coverage_pct": 93.78,
+      "positive_accuracy_pct": 75.12,
+      "positive_wilson95_pct": [
+        70.76,
+        79.02
+      ],
+      "accepted_accuracy_pct": 80.1,
+      "macro_f1_supported_pct": 77.07,
+      "weighted_f1_supported_pct": 77.18,
+      "n_background_images": 27,
+      "background_false_positives": 4,
+      "background_fpr_pct": 14.81,
+      "background_correct_rejection_rate_pct": 85.19
+    },
+    "mcnemar_mlp_vs_st_hybrid_28cls": {
+      "pair": "LandmarkMLP vs ST-Hybrid",
+      "n_samples": 418,
+      "n_11_both_correct": 283,
+      "n_10_first_only": 26,
+      "n_01_second_only": 31,
+      "n_00_both_wrong": 78,
+      "chi2_corrected": 0.2807,
+      "p_value_corrected": 0.596242,
+      "p_value_exact": 0.596642
+    }
+  },
+  "common_3model_head_to_head": {
+    "common_supported_classes_count": 24,
+    "common_supported_classes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "note": "All 3 models evaluated on the exact same RGB images with NO_DETECTION kept in the denominator. Local YOLO checkpoint has 24 static classes (excluding J, Z, del, space); pass --yolo_ckpt auto_v2_best.pt on Colab for all 28 classes.",
+    "mlp_bafc4548": {
+      "n_positive_images": 364,
+      "positive_correct": 271,
+      "positive_errors_total": 93,
+      "no_detection_count": 22,
+      "no_detection_rate_pct": 6.04,
+      "coverage_pct": 93.96,
+      "positive_accuracy_pct": 74.45,
+      "positive_wilson95_pct": [
+        69.73,
+        78.66
+      ],
+      "accepted_accuracy_pct": 79.24,
+      "macro_f1_supported_pct": 77.01,
+      "weighted_f1_supported_pct": 76.91,
+      "n_background_images": 27,
+      "background_false_positives": 6,
+      "background_fpr_pct": 22.22,
+      "background_correct_rejection_rate_pct": 77.78
+    },
+    "st_hybrid_66fef8ef": {
+      "n_positive_images": 364,
+      "positive_correct": 271,
+      "positive_errors_total": 93,
+      "no_detection_count": 22,
+      "no_detection_rate_pct": 6.04,
+      "coverage_pct": 93.96,
+      "positive_accuracy_pct": 74.45,
+      "positive_wilson95_pct": [
+        69.73,
+        78.66
+      ],
+      "accepted_accuracy_pct": 79.24,
+      "macro_f1_supported_pct": 77.66,
+      "weighted_f1_supported_pct": 77.58,
+      "n_background_images": 27,
+      "background_false_positives": 4,
+      "background_fpr_pct": 14.81,
+      "background_correct_rejection_rate_pct": 85.19
+    },
+    "yolov11n_conf_025": {
+      "n_positive_images": 364,
+      "positive_correct": 14,
+      "positive_errors_total": 350,
+      "no_detection_count": 308,
+      "no_detection_rate_pct": 84.62,
+      "coverage_pct": 15.38,
+      "positive_accuracy_pct": 3.85,
+      "positive_wilson95_pct": [
+        2.3,
+        6.35
+      ],
+      "accepted_accuracy_pct": 25.0,
+      "macro_f1_supported_pct": 6.37,
+      "weighted_f1_supported_pct": 6.29,
+      "n_background_images": 27,
+      "background_false_positives": 0,
+      "background_fpr_pct": 0.0,
+      "background_correct_rejection_rate_pct": 100.0
+    },
+    "yolov11n_conf_005": {
+      "n_positive_images": 364,
+      "positive_correct": 30,
+      "positive_errors_total": 334,
+      "no_detection_count": 174,
+      "no_detection_rate_pct": 47.8,
+      "coverage_pct": 52.2,
+      "positive_accuracy_pct": 8.24,
+      "positive_wilson95_pct": [
+        5.83,
+        11.52
+      ],
+      "accepted_accuracy_pct": 15.79,
+      "macro_f1_supported_pct": 10.16,
+      "weighted_f1_supported_pct": 9.95,
+      "n_background_images": 27,
+      "background_false_positives": 13,
+      "background_fpr_pct": 48.15,
+      "background_correct_rejection_rate_pct": 51.85
+    },
+    "mcnemar_3pairs": [
+      {
+        "pair": "LandmarkMLP vs ST-Hybrid",
+        "n_samples": 364,
+        "n_11_both_correct": 247,
+        "n_10_first_only": 24,
+        "n_01_second_only": 24,
+        "n_00_both_wrong": 69,
+        "chi2_corrected": 0.0208,
+        "p_value_corrected": 0.885234,
+        "p_value_exact": 1.0
+      },
+      {
+        "pair": "LandmarkMLP vs YOLOv11n(0.25)",
+        "n_samples": 364,
+        "n_11_both_correct": 13,
+        "n_10_first_only": 258,
+        "n_01_second_only": 1,
+        "n_00_both_wrong": 92,
+        "chi2_corrected": 253.0347,
+        "p_value_corrected": 0.0,
+        "p_value_exact": 0.0
+      },
+      {
+        "pair": "ST-Hybrid vs YOLOv11n(0.25)",
+        "n_samples": 364,
+        "n_11_both_correct": 12,
+        "n_10_first_only": 259,
+        "n_01_second_only": 2,
+        "n_00_both_wrong": 91,
+        "chi2_corrected": 251.0958,
+        "p_value_corrected": 0.0,
+        "p_value_exact": 0.0
+      }
+    ]
+  },
+  "domain_breakdown_common_classes": {
+    "kaggle_asl_test": {
+      "mlp_bafc4548_common": {
+        "n_positive_images": 24,
+        "positive_correct": 20,
+        "positive_errors_total": 4,
+        "no_detection_count": 3,
+        "no_detection_rate_pct": 12.5,
+        "coverage_pct": 87.5,
+        "positive_accuracy_pct": 83.33,
+        "positive_wilson95_pct": [
+          64.15,
+          93.32
+        ],
+        "accepted_accuracy_pct": 95.24,
+        "macro_f1_supported_pct": 81.94,
+        "weighted_f1_supported_pct": 81.94,
+        "n_background_images": 1,
+        "background_false_positives": 0,
+        "background_fpr_pct": 0.0,
+        "background_correct_rejection_rate_pct": 100.0
+      },
+      "st_hybrid_66fef8ef_common": {
+        "n_positive_images": 24,
+        "positive_correct": 20,
+        "positive_errors_total": 4,
+        "no_detection_count": 3,
+        "no_detection_rate_pct": 12.5,
+        "coverage_pct": 87.5,
+        "positive_accuracy_pct": 83.33,
+        "positive_wilson95_pct": [
+          64.15,
+          93.32
+        ],
+        "accepted_accuracy_pct": 95.24,
+        "macro_f1_supported_pct": 81.94,
+        "weighted_f1_supported_pct": 81.94,
+        "n_background_images": 1,
+        "background_false_positives": 0,
+        "background_fpr_pct": 0.0,
+        "background_correct_rejection_rate_pct": 100.0
+      },
+      "yolov11n_conf_025_common": {
+        "n_positive_images": 24,
+        "positive_correct": 5,
+        "positive_errors_total": 19,
+        "no_detection_count": 13,
+        "no_detection_rate_pct": 54.17,
+        "coverage_pct": 45.83,
+        "positive_accuracy_pct": 20.83,
+        "positive_wilson95_pct": [
+          9.24,
+          40.47
+        ],
+        "accepted_accuracy_pct": 45.45,
+        "macro_f1_supported_pct": 19.44,
+        "weighted_f1_supported_pct": 19.44,
+        "n_background_images": 1,
+        "background_false_positives": 0,
+        "background_fpr_pct": 0.0,
+        "background_correct_rejection_rate_pct": 100.0
+      }
+    },
+    "webcam_5_members": {
+      "mlp_bafc4548_common": {
+        "n_positive_images": 340,
+        "positive_correct": 251,
+        "positive_errors_total": 89,
+        "no_detection_count": 19,
+        "no_detection_rate_pct": 5.59,
+        "coverage_pct": 94.41,
+        "positive_accuracy_pct": 73.82,
+        "positive_wilson95_pct": [
+          68.9,
+          78.21
+        ],
+        "accepted_accuracy_pct": 78.19,
+        "macro_f1_supported_pct": 76.04,
+        "weighted_f1_supported_pct": 75.93,
+        "n_background_images": 26,
+        "background_false_positives": 6,
+        "background_fpr_pct": 23.08,
+        "background_correct_rejection_rate_pct": 76.92
+      },
+      "st_hybrid_66fef8ef_common": {
+        "n_positive_images": 340,
+        "positive_correct": 251,
+        "positive_errors_total": 89,
+        "no_detection_count": 19,
+        "no_detection_rate_pct": 5.59,
+        "coverage_pct": 94.41,
+        "positive_accuracy_pct": 73.82,
+        "positive_wilson95_pct": [
+          68.9,
+          78.21
+        ],
+        "accepted_accuracy_pct": 78.19,
+        "macro_f1_supported_pct": 76.83,
+        "weighted_f1_supported_pct": 76.75,
+        "n_background_images": 26,
+        "background_false_positives": 4,
+        "background_fpr_pct": 15.38,
+        "background_correct_rejection_rate_pct": 84.62
+      },
+      "yolov11n_conf_025_common": {
+        "n_positive_images": 340,
+        "positive_correct": 9,
+        "positive_errors_total": 331,
+        "no_detection_count": 295,
+        "no_detection_rate_pct": 86.76,
+        "coverage_pct": 13.24,
+        "positive_accuracy_pct": 2.65,
+        "positive_wilson95_pct": [
+          1.4,
+          4.95
+        ],
+        "accepted_accuracy_pct": 20.0,
+        "macro_f1_supported_pct": 4.29,
+        "weighted_f1_supported_pct": 4.31,
+        "n_background_images": 26,
+        "background_false_positives": 0,
+        "background_fpr_pct": 0.0,
+        "background_correct_rejection_rate_pct": 100.0
+      }
+    }
+  }
+}
