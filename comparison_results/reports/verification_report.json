@@ -1,0 +1,170 @@
+{
+  "overall_status": "ALL_PASSED",
+  "total_checks": 27,
+  "passed": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "task": "Layout",
+      "check": "Top-level 3 model directories (MLP, STHybrid, YOLO) + shared data/ exist",
+      "status": "PASS",
+      "details": "MLP=True, STHybrid=True, YOLO=True"
+    },
+    {
+      "task": "Layout",
+      "check": "Training entrypoints exist for all 3 models",
+      "status": "PASS",
+      "details": "MLP train.py + STHybrid train_optimized.py + YOLO train_release.py"
+    },
+    {
+      "task": "1.1",
+      "check": "Locked MLP checkpoint (bafc4548) in MLP/checkpoints",
+      "status": "PASS",
+      "details": "sha256=bafc4548dd12"
+    },
+    {
+      "task": "1.1",
+      "check": "Locked ST-Hybrid checkpoint (66fef8ef) in STHybrid/checkpoints",
+      "status": "PASS",
+      "details": "sha256=66fef8ef118d"
+    },
+    {
+      "task": "1.1",
+      "check": "YOLO checkpoint & Auto V2 baseline metrics in YOLO/",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.1",
+      "check": "unified_landmark_eval.json + aligned CSV/NPZ exist",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.1",
+      "check": "Exact 12,211 hand samples evaluated",
+      "status": "PASS",
+      "details": "MLP=97.7643%, ST=97.9445%"
+    },
+    {
+      "task": "1.1",
+      "check": "5-member webcam breakdown (368) & 28-class P/R/F1 for both models",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.1",
+      "check": "Paired 2x2 McNemar contingency sums to 12,211",
+      "status": "PASS",
+      "details": "chi2=2.4231, p=0.11956"
+    },
+    {
+      "task": "1.2",
+      "check": "risk_coverage_ece_metrics.json exists with Equal-Coverage, AURC, ECE-15 & Brier",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.2",
+      "check": "PNG 300 DPI valid: fig_risk_coverage_equal_cov.png",
+      "status": "PASS",
+      "details": "3921x1651px, DPI=(300,300), size=451.5KB"
+    },
+    {
+      "task": "1.2",
+      "check": "PNG 300 DPI valid: fig_reliability_diagram_ece.png",
+      "status": "PASS",
+      "details": "3924x1711px, DPI=(300,300), size=452.5KB"
+    },
+    {
+      "task": "1.3",
+      "check": "Exported ST-Hybrid TFLite + 500-frame CPU benchmark + live test log exist",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "1.3",
+      "check": "PNG 300 DPI valid: app_camera_hud_right_hand.png",
+      "status": "PASS",
+      "details": "960x720px, DPI=(300,300), size=918.3KB"
+    },
+    {
+      "task": "1.3",
+      "check": "PNG 300 DPI valid: app_camera_hud_left_hand.png",
+      "status": "PASS",
+      "details": "960x720px, DPI=(300,300), size=901.1KB"
+    },
+    {
+      "task": "1.3",
+      "check": "PNG 300 DPI valid: app_gui_spelling_screenshot.png",
+      "status": "PASS",
+      "details": "1180x760px, DPI=(300,300), size=658.9KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: fig_3_1_hybrid_dataset_distribution_fixed.png",
+      "status": "PASS",
+      "details": "4050x1590px, DPI=(300,300), size=273.7KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: fig_4_1_checkpoint_and_member_comparison_fixed.png",
+      "status": "PASS",
+      "details": "4395x1740px, DPI=(300,300), size=444.3KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: fig_4_3_per_class_f1_3models_fixed.png",
+      "status": "PASS",
+      "details": "4270x1650px, DPI=(300,300), size=310.7KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: fig_4_5_confusion_matrix_12211_normalized_fixed.png",
+      "status": "PASS",
+      "details": "5082x2438px, DPI=(300,300), size=350.1KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: yolo_v2_learning_curves.png",
+      "status": "PASS",
+      "details": "4770x2368px, DPI=(300,300), size=563.2KB"
+    },
+    {
+      "task": "1.4",
+      "check": "PNG 300 DPI valid: yolo_v2_confusion_fixed025_normalized.png",
+      "status": "PASS",
+      "details": "4150x3641px, DPI=(300,300), size=300.2KB"
+    },
+    {
+      "task": "2.1",
+      "check": "unified_3model_image_test.json & loso_5signer_landmark_eval.json exist",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "2.2",
+      "check": "ablation_controlled.json exists (5 configs × 18 epochs)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "2.2",
+      "check": "PNG 300 DPI valid: fig_ablation_controlled.png",
+      "status": "PASS",
+      "details": "4290x1620px, DPI=(300,300), size=410.0KB"
+    },
+    {
+      "task": "Notebook",
+      "check": "Master notebook StaticSL_All_Models_Comparison.ipynb exists at root",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "task": "Notebook",
+      "check": "Master notebook AST syntax valid & pre-rendered outputs embedded for instant viewing",
+      "status": "PASS",
+      "details": "10 code cells (9 with pre-rendered tables/charts)"
+    }
+  ]
+}

@@ -1,86 +1,71 @@
-# TỐI ƯU HÓA HỆ THỐNG NHẬN DIỆN NGÔN NGỮ KÝ HIỆU ASL (MEDIA PIPE HAND + ST-HYBRID TRANSFORMER)
+# StaticSL — Hệ Thống Nhận Diện Ngôn Ngữ Ký Hiệu Tĩnh ASL (Đối Sánh 3 Kiến Trúc: MLP, ST-Hybrid & YOLOv11n)
 
-Thư mục dự án này là bản sao hoàn chỉnh, được nâng cấp và tối ưu hóa từ `/Users/mac/Documents/Lectures/ComputerVision/BaiTapLon/sign-language-recognition`, bổ sung toàn bộ phân tích nguyên nhân gốc rễ, kỹ thuật tăng cường dữ liệu nhẹ (Light Data Augmentation), kiến trúc mô hình mới (**Optimized ST-Hybrid Model** đạt **98.27% Accuracy**), notebook chạy từ đầu đến cuối (End-to-End) và báo cáo chuyên sâu định dạng Word (`.docx`).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Khai810/staticsl/blob/main/StaticSL_All_Models_Comparison.ipynb)
+
+Kho mã nguồn hợp nhất toàn bộ **3 nhánh mô hình của Nhóm 10**, dùng chung kho dữ liệu chuẩn hóa tỷ lệ **5/3/2** và tích hợp sẵn **1 Notebook tổng hợp duy nhất** để xem trực quan, huấn luyện lại trên Google Colab và đối sánh toàn diện cả 3 kiến trúc.
 
 ---
 
-## 1. Cấu Trúc Thư Mục Dự Án
+## 1. Cấu Trúc Thư Mục Tổ Chức Chuẩn Hóa
 
-```
-sign-language-recognition-optimized/
-├── checkpoints/                                  # Checkpoints các mô hình
-│   ├── model2_hybrid_transformer_cnn_best_12-9.keras  # Baseline 12-9 (Acc: 79.52%)
-│   ├── model2_hybrid_transformer_cnn_best14-9.keras   # S-TR 14-9 (Acc: 20.55% - Lỗi xoay)
-│   └── model_optimized_st_hybrid.keras                # Mô hình tối ưu (Acc: 98.27%)
-├── configs/
-│   ├── __init__.py
-│   └── config.py                                 # Cấu hình tập trung siêu tham số & đường dẫn
-├── data/
-│   ├── hybrid_manifest/                          # Tệp nhãn chia tập train / val / test
-│   │   ├── train.csv (27,489 mẫu)
-│   │   ├── val.csv   (4,851 mẫu)
-│   │   └── test.csv  (3,594 mẫu)
-│   ├── landmarks/                                # Dữ liệu tọa độ gốc
-│   │   └── landmarks_raw.csv (35,934 mẫu)
-│   └── raw -> .../sign-language-recognition/data/raw  # Symlink tới ảnh thô (không trùng lặp dung lượng)
-├── notebooks/                                    # Jupyter Notebooks
-│   ├── Skeleton12_9.ipynb                        # Bản sao giữ nguyên từ bài gốc 12-9
-│   ├── Skeleton14_9.ipynb                        # Bản sao giữ nguyên từ bài gốc 14-9
-│   └── End_to_End_Sign_Language_Optimization.ipynb # NOTEBOOK MASTER CHẠY TỪ ĐẦU ĐẾN CUỐI
-├── plots/                                        # 9 Biểu đồ trực quan hóa độ phân giải cao (300 DPI)
-│   ├── 01_augmentation_comparison.png           # So sánh khung xương trước/sau augment
-│   ├── 02_augmentation_distribution.png         # Trường phân bố biến dạng không gian
-│   ├── 03_confusion_matrix_model12_9.png        # Ma trận nhầm lẫn Baseline 12-9
-│   ├── 04_confusion_matrix_model14_9.png        # Ma trận nhầm lẫn S-TR 14-9 (suy thoái xoay)
-│   ├── 05_confusion_matrix_optimized.png        # Ma trận nhầm lẫn Optimized ST-Hybrid
-│   ├── 06_per_class_f1_optimized.png            # F1-Score từng chữ cái (28 classes)
-│   ├── 07_training_curves_optimized.png         # Đường cong học tập Loss / Accuracy
-│   ├── 08_model_comparison_metrics.png          # Biểu đồ cột so sánh cả 3 mô hình
-│   └── 09_qualitative_inference_predictions.png # Trực quan hóa suy luận thực tế kèm Confidence
-├── reports/                                      # Báo cáo kỹ thuật chi tiết
-│   ├── Bao_Cao_Toi_Uu_Hoa_Model_Nhan_Dien_Ngon_Ngu_Ki_Hieu.docx  # Báo cáo Word 3.4 MB đầy đủ bảng & hình
-│   ├── baocao_tomtat.md                         # Báo cáo tóm tắt Markdown
-│   ├── evaluation_metrics_full.json             # Toàn bộ số liệu trích xuất dạng JSON
-│   ├── optimized_training_history.json          # Nhật ký 18 epoch huấn luyện
-│   └── generate_word_report.py                  # Script tái tạo file Word tự động
-├── src/                                          # Mã nguồn module hóa
-│   ├── preprocessing/                           # Tiền xử lý, chuẩn hóa, augmentation
-│   ├── datasets/                                # Keras Sequence dataset generator
-│   ├── models/                                  # Kiến trúc mô hình Keras & hand_landmarker.task
-│   ├── training/                                # Script huấn luyện tự động
-│   ├── evaluation/                              # Đánh giá & phân tích lỗi
-│   └── utils/                                   # Vẽ khung xương 2D & ma trận nhầm lẫn
-└── requirements.txt                              # Thư viện phụ thuộc
+```text
+staticsl/
+├── StaticSL_All_Models_Comparison.ipynb  # 🌟 NOTEBOOK TỔNG HỢP DUY NHẤT: XEM, HUẤN LUYỆN & SO SÁNH 3 MODEL
+│
+├── MLP/                                  # [Model 1] LandmarkMLP (PyTorch) & Ứng dụng Camera/GUI
+│   ├── app_camera.py                     # Camera thời gian thực (HUD + khung xương bàn tay 5 màu)
+│   ├── app_gui.py                        # Giao diện ghép từ & phát âm câu
+│   ├── checkpoints/                      # model1_mlp_best.pth (SHA256: bafc4548...)
+│   ├── configs/config.yaml               # Cấu hình huấn luyện MLP (tự động đọc ../data/hybrid_manifest)
+│   └── src/models/model1_mlp/            # Kiến trúc mạng, train.py & evaluate.py
+│
+├── STHybrid/                             # [Model 2] Optimized ST-Hybrid (Conv1D + Spatial Transformer + Gated Fusion)
+│   ├── checkpoints/                      # model_optimized_st_hybrid.{keras,tflite,jit.pt} (SHA256: 66fef8ef...)
+│   ├── configs/config.py                 # Cấu hình siêu tham số & đường dẫn dùng chung ../data
+│   ├── notebooks/                        # End_to_End_Sign_Language_Optimization.ipynb
+│   ├── plots/ & reports/                 # Biểu đồ phân tích chuyên sâu của nhánh ST-Hybrid
+│   └── src/                              # st_hybrid.py, datasets, preprocessing, training/train_optimized.py
+│
+├── YOLO/                                 # [Model 3] YOLOv11n Auto V2 (Phát hiện & Phân loại trực tiếp ảnh RGB)
+│   ├── checkpoints/                      # model_yolo11n_best.pt + ARTIFACTS.json (liên kết Auto V2 best_macro_f1.pt)
+│   ├── configs/                          # Cấu hình huấn luyện Auto V2 đã khóa
+│   ├── reports/baseline_20261114/        # Kết quả 50 epoch trên Tesla T4 & bộ biểu đồ chuẩn 300 DPI
+│   ├── scripts/train_release.py          # CLI huấn luyện, kiểm định & phân tích YOLOv11n
+│   └── src/asl_yolo/                     # Pipeline huấn luyện & validator của nhánh YOLO
+│
+├── data/                                 # Kho dữ liệu dùng chung 100% cho cả 3 mô hình
+│   ├── hybrid_manifest/                  # train.csv (30.538), val.csv (18.323), test.csv (12.217)
+│   ├── landmarks/                        # landmarks_raw.csv & landmarks_captured.csv
+│   └── raw/                              # Ảnh gốc asl-alphabet & custom_captured (5 thành viên)
+│
+└── comparison_results/                   # Toàn bộ kết quả & biểu đồ đối sánh chéo 3 mô hình (300 DPI)
+    ├── plots/                            # 14 biểu đồ 300 DPI (Risk–Coverage, ECE, CM 12.211, Ablation, App HUD...)
+    ├── reports/                          # Các tệp JSON/CSV thống kê, McNemar, LOSO, Latency & verification_report.json
+    └── scripts/                          # Bộ script tái lập thực nghiệm & verify_phase2_deliverables.py
 ```
 
 ---
 
-## 2. Hướng Dẫn Sử Dụng
+## 2. Xem & So Sánh Toàn Bộ 3 Mô Hình Trong 1 File Duy Nhất
 
-### Bước 1: Mở và chạy Jupyter Notebook End-to-End
-Notebook `notebooks/End_to_End_Sign_Language_Optimization.ipynb` đã được thực thi sẵn toàn bộ output (dung lượng 2.25 MB). Bạn có thể mở trực tiếp trong VS Code, Cursor hoặc Jupyter Lab:
+Mở tệp **[`StaticSL_All_Models_Comparison.ipynb`](StaticSL_All_Models_Comparison.ipynb)** ngay trên GitHub, VS Code hoặc bấm nút **Open in Colab** ở đầu trang:
+- **Xem ngay không cần chờ chạy:** Toàn bộ bảng số liệu đối sánh, kiểm định thống kê McNemar 2×2, phân tích theo 5 thành viên, F1 28 lớp, Risk–Coverage cùng độ phủ, ECE, Controlled Ablation 5 cấu hình, 5-Fold LOSO, độ trễ End-to-End CPU (`N = 500` khung hình) và toàn bộ biểu đồ 300 DPI đã được **render sẵn bên trong Notebook**.
+- **Huấn luyện lại từ đầu trên Google Colab GPU:** Trong Cell cấu hình của Notebook, bật `RUN_TRAIN_MLP = True`, `RUN_TRAIN_STHYBRID = True` (hoặc `RUN_TRAIN_YOLO = True` kèm Google Drive bundle) để huấn luyện trực tiếp trên GPU T4.
+
+---
+
+## 3. Lệnh Chạy Nhanh Từng Mô Hình Qua Terminal
+
 ```bash
-conda activate slr_env
-jupyter notebook notebooks/End_to_End_Sign_Language_Optimization.ipynb
+# 1. Huấn luyện từ đầu Model 1 (LandmarkMLP)
+cd MLP && python -m src.models.model1_mlp.train
+
+# 2. Huấn luyện từ đầu Model 2 (Optimized ST-Hybrid)
+cd STHybrid && python -m src.training.train_optimized
+
+# 3. Chạy ứng dụng Camera thời gian thực (khung xương bàn tay 5 màu)
+cd MLP && python app_camera.py
+
+# 4. Kiểm tra tự động toàn bộ kết quả & cấu trúc kho lưu trữ
+python comparison_results/scripts/verify_phase2_deliverables.py
 ```
-Kernel được cấu hình sẵn là `Python (slr_env)`.
-
-### Bước 2: Xem Báo Cáo Kỹ Thuật Chi Tiết (Word `.docx`)
-Mở tệp:
-`reports/Bao_Cao_Toi_Uu_Hoa_Model_Nhan_Dien_Ngon_Ngu_Ki_Hieu.docx`
-bằng Microsoft Word hoặc Google Docs / Apple Pages. Báo cáo chứa đầy đủ:
-- Tóm tắt điều hành & Cơ sở lý thuyết ST-TR (ICPR 2021).
-- Chẩn đoán nguyên nhân gốc rễ (Root Cause Analysis) sự cố sụp đổ của `Skeleton14_9`.
-- Bảng so sánh chỉ số chi tiết của 3 mô hình.
-- Phân tích Top các cặp nhầm lẫn nghiêm trọng nhất (D vs G, K vs P, H vs U).
-- 9 hình ảnh phân tích chất lượng cao nhúng trực tiếp.
-
-### Bước 3: Chạy script độc lập qua Terminal (Nếu muốn train lại hoặc eval)
-- Chạy đánh giá toàn diện và cập nhật biểu đồ:
-  ```bash
-  /opt/anaconda3/envs/slr_env/bin/python -m src.evaluation.evaluate
-  ```
-- Huấn luyện lại mô hình từ đầu:
-  ```bash
-  /opt/anaconda3/envs/slr_env/bin/python -m src.training.train_optimized
-  ```
