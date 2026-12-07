@@ -1,0 +1,196 @@
+{
+  "name": "YOLOv11n Auto V3 (team 50/30/20)",
+  "split_source": {
+    "repo": "Khai810/staticsl",
+    "commit": "318bbcef3",
+    "path": "data/hybrid_manifest",
+    "files": {
+      "train": "baae8bcf2d02dee4bdc979dab377752d27d0bafb5fc70c5ab31ca6a083aabc0b",
+      "val": "dfc94e43da56b27d02fe897ea048610f4ac8c2c61b3d0bff0865ad28db28c5b4",
+      "test": "78ae423aa64d2b7dc54b0514e95f47ab9bc59b06f01e1b12c28a6f71b9ca9d24"
+    },
+    "method": "create_manifest_5_3_2.py: Kaggle stratified by label; webcam per member x label 50/30/20, seed 42"
+  },
+  "box_rule": "min/max of 21 team MediaPipe landmarks, padded 15% per side, clipped to image",
+  "nothing_rule": "empty label file (background); no detection = nothing at evaluation",
+  "counts": {
+    "train": 30538,
+    "val": 18323,
+    "test": 12217
+  },
+  "boxes_clipped": 12634,
+  "per_class": {
+    "A": {
+      "train": 1075,
+      "val": 645,
+      "test": 429
+    },
+    "B": {
+      "train": 1109,
+      "val": 664,
+      "test": 444
+    },
+    "C": {
+      "train": 914,
+      "val": 549,
+      "test": 365
+    },
+    "D": {
+      "train": 1183,
+      "val": 710,
+      "test": 474
+    },
+    "E": {
+      "train": 1135,
+      "val": 680,
+      "test": 454
+    },
+    "F": {
+      "train": 1410,
+      "val": 847,
+      "test": 565
+    },
+    "G": {
+      "train": 1178,
+      "val": 707,
+      "test": 469
+    },
+    "H": {
+      "train": 1176,
+      "val": 705,
+      "test": 472
+    },
+    "I": {
+      "train": 1169,
+      "val": 702,
+      "test": 469
+    },
+    "J": {
+      "train": 1248,
+      "val": 749,
+      "test": 500
+    },
+    "K": {
+      "train": 1334,
+      "val": 801,
+      "test": 533
+    },
+    "L": {
+      "train": 1237,
+      "val": 743,
+      "test": 495
+    },
+    "M": {
+      "train": 628,
+      "val": 376,
+      "test": 252
+    },
+    "N": {
+      "train": 526,
+      "val": 315,
+      "test": 208
+    },
+    "O": {
+      "train": 1108,
+      "val": 666,
+      "test": 444
+    },
+    "P": {
+      "train": 999,
+      "val": 599,
+      "test": 399
+    },
+    "Q": {
+      "train": 1014,
+      "val": 607,
+      "test": 406
+    },
+    "R": {
+      "train": 1250,
+      "val": 751,
+      "test": 500
+    },
+    "S": {
+      "train": 1250,
+      "val": 749,
+      "test": 500
+    },
+    "T": {
+      "train": 1168,
+      "val": 702,
+      "test": 468
+    },
+    "U": {
+      "train": 1261,
+      "val": 757,
+      "test": 505
+    },
+    "V": {
+      "train": 1278,
+      "val": 766,
+      "test": 511
+    },
+    "W": {
+      "train": 1233,
+      "val": 739,
+      "test": 494
+    },
+    "X": {
+      "train": 1065,
+      "val": 639,
+      "test": 426
+    },
+    "Y": {
+      "train": 1295,
+      "val": 778,
+      "test": 518
+    },
+    "Z": {
+      "train": 1161,
+      "val": 696,
+      "test": 464
+    },
+    "del": {
+      "train": 516,
+      "val": 309,
+      "test": 206
+    },
+    "nothing": {
+      "train": 15,
+      "val": 9,
+      "test": 6
+    },
+    "space": {
+      "train": 603,
+      "val": 363,
+      "test": 241
+    }
+  },
+  "per_member": {
+    "Bao": {
+      "train": 275,
+      "val": 166,
+      "test": 110
+    },
+    "Dat": {
+      "train": 246,
+      "val": 148,
+      "test": 99
+    },
+    "Khai": {
+      "train": 158,
+      "val": 94,
+      "test": 63
+    },
+    "Tien": {
+      "train": 140,
+      "val": 84,
+      "test": 56
+    },
+    "Viet": {
+      "train": 114,
+      "val": 68,
+      "test": 46
+    }
+  }
+}
