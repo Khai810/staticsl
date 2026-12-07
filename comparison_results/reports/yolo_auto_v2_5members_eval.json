@@ -1,0 +1,121 @@
+{
+  "yolo_checkpoint": "YOLO/checkpoints/yolo11n_auto_v2_best_macro_f1.pt",
+  "yolo_sha256": "512e24b594c2183913936d94b1b881b4ca7dd59d0a721989ac4a211e7b00cb88",
+  "n_webcam_images": 368,
+  "m1_mlp_bafc4548": {
+    "Webcam_Total": 77.72,
+    "Dat": 78.79,
+    "Bao": 78.3,
+    "Tien": 89.29,
+    "Khai": 69.84,
+    "Viet": 70.45
+  },
+  "m2_st_hybrid_66fef8ef": {
+    "Webcam_Total": 79.08,
+    "Dat": 89.9,
+    "Bao": 81.13,
+    "Tien": 76.79,
+    "Khai": 71.43,
+    "Viet": 63.64
+  },
+  "m3_yolo_auto_v2_conf025": {
+    "Webcam_Total": {
+      "n_samples": 368,
+      "correct": 254,
+      "no_detection": 77,
+      "predicted_nothing": 0,
+      "acc_pct": 69.02,
+      "coverage_pct": 79.08
+    },
+    "Dat": {
+      "n_samples": 99,
+      "correct": 91,
+      "no_detection": 5,
+      "predicted_nothing": 0,
+      "acc_pct": 91.92,
+      "coverage_pct": 94.95
+    },
+    "Bao": {
+      "n_samples": 106,
+      "correct": 27,
+      "no_detection": 58,
+      "predicted_nothing": 0,
+      "acc_pct": 25.47,
+      "coverage_pct": 45.28
+    },
+    "Tien": {
+      "n_samples": 56,
+      "correct": 47,
+      "no_detection": 2,
+      "predicted_nothing": 0,
+      "acc_pct": 83.93,
+      "coverage_pct": 96.43
+    },
+    "Khai": {
+      "n_samples": 63,
+      "correct": 60,
+      "no_detection": 2,
+      "predicted_nothing": 0,
+      "acc_pct": 95.24,
+      "coverage_pct": 96.83
+    },
+    "Viet": {
+      "n_samples": 44,
+      "correct": 29,
+      "no_detection": 10,
+      "predicted_nothing": 0,
+      "acc_pct": 65.91,
+      "coverage_pct": 77.27
+    }
+  },
+  "m3_yolo_auto_v2_conf005": {
+    "Webcam_Total": {
+      "n_samples": 368,
+      "correct": 270,
+      "no_detection": 33,
+      "predicted_nothing": 9,
+      "acc_pct": 73.37,
+      "coverage_pct": 91.03
+    },
+    "Dat": {
+      "n_samples": 99,
+      "correct": 94,
+      "no_detection": 0,
+      "predicted_nothing": 1,
+      "acc_pct": 94.95,
+      "coverage_pct": 100.0
+    },
+    "Bao": {
+      "n_samples": 106,
+      "correct": 34,
+      "no_detection": 28,
+      "predicted_nothing": 8,
+      "acc_pct": 32.08,
+      "coverage_pct": 73.58
+    },
+    "Tien": {
+      "n_samples": 56,
+      "correct": 49,
+      "no_detection": 0,
+      "predicted_nothing": 0,
+      "acc_pct": 87.5,
+      "coverage_pct": 100.0
+    },
+    "Khai": {
+      "n_samples": 63,
+      "correct": 62,
+      "no_detection": 0,
+      "predicted_nothing": 0,
+      "acc_pct": 98.41,
+      "coverage_pct": 100.0
+    },
+    "Viet": {
+      "n_samples": 44,
+      "correct": 31,
+      "no_detection": 5,
+      "predicted_nothing": 0,
+      "acc_pct": 70.45,
+      "coverage_pct": 88.64
+    }
+  }
+}
